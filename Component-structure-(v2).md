@@ -1,16 +1,16 @@
 
-- base: 100% flat base components
-- composed: composition of base and connected components
-- connected: connected version of a single(!) base or composed component
+- base: 100% flat base components, mostly presentational, should contain all UI building blocks for entire app!
+  - can not compose, use visualizers or copy paste if base components share things
+- composed: composition of base and connected components, typically parts of the screen
+  - may use connectors and enhancers on the fly
+  - should shy away from custom connectors and enhancers
+  - if truly needed: can have own connector/connected/enhancer subfolders:
+    - composed/Component/index.js
+    - composed/Component/connected/*
+    - ...
+- connected: connected version of a base or composed component
+  - connects single component, can not compose
+  - always try to connect as low as possible, it's rarely desirable to connect composed components
 - connector: configurable connect factory
-- enhancer: HOC factories
-
-Guidelines:
-
-- keep all components as flat and re-usable as possible
-- always connect as low as possible; it's rarely desirable to connect a composed component
-- composed components are may use connectors but may not connect in component code
-- if there is really no other way, composed components may have their own connected and connector folders:
-  - composed/Component/index.js
-  - composed/Component/connected/*
-  - composed/Component/connector/*
+- enhancer: HOC factories (clickable, listOf)
+- visualizer: in case base components "share" certain markup / style they can use visualizers. Example: two base components use same button style as part of their markup/UI

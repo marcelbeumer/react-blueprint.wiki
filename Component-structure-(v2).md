@@ -1,3 +1,5 @@
+Loosely following InterNations model:
+Loosely following InterNations model:
 
 - base: 100% flat base components, mostly presentational, should contain all UI building blocks for entire app!
   - can not compose, use visualizers or copy paste if base components share things
